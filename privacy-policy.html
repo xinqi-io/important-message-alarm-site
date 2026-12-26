@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Important Message Alarm</title>
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --card: #FFFFFF;
+      --ink: #1C1C18;
+      --muted: #66655F;
+      --accent: #B95313;
+      --accent-soft: #FDEDDD;
+      --green: #3D6E59;
+      --green-soft: #EBF1E7;
+      --line: #E3DFD8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #C65A35;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #EFECE6;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 8px; }
+    li:last-child { margin-bottom: 0; }
+    .note {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      color: var(--ink);
+      margin-top: 12px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 108 108" fill="none">
+            <path fill="#FFF8F1" d="M54,26a27,27 0,1 0,0 54a27,27 0,0 0,0 -54M51,36h6v18l12,7l-3,5L51,57zM32,16L17,31l4,5l16,-16zM76,16l15,15l-4,5L71,20zM35,76l-8,13h8l5,-9zM73,76l8,13h-8l-5,-9z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="page-title">Important Message Alarm</h1>
+          <p id="page-subtitle">Privacy Policy · Google Play Edition · Last updated: December 26, 2026</p>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-en" type="button" class="active">English</button>
+        <button id="btn-zh" type="button">简体中文</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <section id="content-en">
+      <div class="pill-row">
+        <span class="pill">100% On-Device Matching</span>
+        <span class="pill">Zero Message Uploads</span>
+        <span class="pill">No Ads or Analytics SDKs</span>
+        <span class="pill">No SMS Permission</span>
+      </div>
+
+      <article class="card">
+        <h2>1. Overview</h2>
+        <p>Important Message Alarm (package ID: <code>app.importantmessage.alarm</code>) is an Android utility that turns critical notifications from apps you choose into a continuous audible and vibrating alarm.</p>
+        <p>We built this app around strict local privacy: <strong>notification titles, message text, and your keyword rules are processed exclusively on your device and are never transmitted to any server.</strong></p>
+      </article>
+
+      <article class="card">
+        <h2>2. Data Processed On-Device (Never Uploaded)</h2>
+        <ul>
+          <li><strong>Selected App Notifications:</strong> When you grant Android Notification Access and enable Auto Alarm, the app inspects incoming notifications strictly from apps you explicitly selected to match against your include/exclude keywords. Unselected apps are ignored.</li>
+          <li><strong>Cryptographic Deduplication Hashes:</strong> To avoid ringing twice for the same notification update, the app computes one-way SHA-256 digests locally. Raw message bodies are never written to disk or history logs.</li>
+          <li><strong>Local Configuration &amp; Activity Log:</strong> Selected app package names, keyword rules, and up to 1,000 recent event records (app label, timestamp, and outcome status without message text) plus up to 200 diagnostic events are stored in private app storage on your phone.</li>
+          <li><strong>Installed Launcher Apps List:</strong> Queried solely when you open the Alert Sources screen so you can pick apps to monitor. The app list never leaves your device.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>3. Permissions &amp; Why They Are Needed</h2>
+        <ul>
+          <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Required to read incoming notifications from apps you select.</li>
+          <li><strong>Post Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Required to show the silent monitoring status notification and a quick button to stop an active alarm.</li>
+          <li><strong>Foreground Service (<code>specialUse</code> &amp; <code>mediaPlayback</code>), Vibration &amp; Wake Lock:</strong> Required to keep user-enabled monitoring reliable and play continuous alarm audio with vibration.</li>
+          <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used to restore user-enabled monitoring after a device reboot.</li>
+          <li><strong>Internet &amp; Google Play Billing:</strong> Used solely by Google Play Billing to load localized pricing, process the optional one-time Pro upgrade, and verify/restore your purchase.</li>
+        </ul>
+        <div class="note">
+          <strong>Permissions we do NOT request:</strong> This Google Play edition does <em>not</em> request SMS permissions (<code>RECEIVE_SMS</code> / <code>READ_SMS</code>), Contacts, Location, Camera, Microphone, Call Logs, Accessibility Services, or <code>QUERY_ALL_PACKAGES</code>.
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>4. In-App Purchases &amp; Google Play Billing</h2>
+        <p>Monitoring 1 app is free. Unlocking unlimited simultaneous app sources is an optional one-time, non-consumable purchase handled exclusively through <strong>Google Play Billing</strong>. There are no subscriptions or automatic renewals.</p>
+        <p>Payment and purchase history data are processed securely by Google Play under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. The app caches a local entitlement flag and a one-way SHA-256 hash of the purchase token in private storage so unlocked features continue working offline. We do not receive your credit card or payment account details.</p>
+      </article>
+
+      <article class="card">
+        <h2>5. Data Retention, Backup &amp; Deletion</h2>
+        <ul>
+          <li>Activity history is automatically pruned to the latest 1,000 records; diagnostic events are capped at 200 records.</li>
+          <li>Android cloud backup and device-to-device transfer are explicitly disabled (<code>allowBackup="false"</code>).</li>
+          <li>You can revoke Notification Access or disable Auto Alarm at any time. Clearing app storage or uninstalling the app permanently deletes all local settings, rules, and logs.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>6. Children's Privacy &amp; Contact</h2>
+        <p>This app is a general-purpose utility and does not knowingly collect personal data from children under 13 (or the applicable age of consent in your jurisdiction).</p>
+        <p>If you have privacy questions or requests, contact the developer at: <a href="mailto:lixinqi0421@gmail.com"><strong>lixinqi0421@gmail.com</strong></a>.</p>
+      </article>
+    </section>
+
+    <!-- SIMPLIFIED CHINESE -->
+    <section id="content-zh" hidden>
+      <div class="pill-row">
+        <span class="pill">100% 本机匹配</span>
+        <span class="pill">消息正文零上传</span>
+        <span class="pill">无广告 / 无统计 SDK</span>
+        <span class="pill">不申请短信权限</span>
+      </div>
+
+      <article class="card">
+        <h2>一、概述</h2>
+        <p>「要紧提醒」（Google Play 版包名：<code>app.importantmessage.alarm</code>）是一款本地重要消息强提醒工具，可将你主动勾选应用的关键通知转为持续响铃与振动。</p>
+        <p>我们坚持严格的本地隐私原则：<strong>通知标题、消息正文以及你的关键词规则仅在手机本机即时匹配，绝不上传至任何服务器，也不向第三方共享。</strong></p>
+      </article>
+
+      <article class="card">
+        <h2>二、本机处理的数据（绝不上传）</h2>
+        <ul>
+          <li><strong>所选应用的新通知：</strong>仅在你主动授予“通知使用权”并开启自动提醒后，应用才会读取你勾选 App 的新通知进行包含/排除关键词匹配；未勾选的应用通知会被直接忽略。</li>
+          <li><strong>单向去重摘要：</strong>为避免同一通知更新重复响铃，应用仅在本地计算 SHA-256 单向摘要，不会把完整消息正文写入数据库或历史记录。</li>
+          <li><strong>本地配置与运行记录：</strong>已选应用、关键词规则、最近最多 1000 条不含正文的处理记录（仅含来源名、时间与处理状态）及最多 200 条脱敏诊断事件保存在应用私有目录中。</li>
+          <li><strong>已安装应用列表：</strong>仅在打开“提醒来源”页面时查询带桌面入口的已安装应用供你选择，列表数据不会离开本机。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>三、权限与用途说明</h2>
+        <ul>
+          <li><strong>通知使用权（<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>）：</strong>用于识别你勾选应用的新通知。</li>
+          <li><strong>发送通知（<code>POST_NOTIFICATIONS</code>）：</strong>用于显示无声的运行状态通知和快捷“停止本次提醒”按钮。</li>
+          <li><strong>前台服务（<code>specialUse</code> 与 <code>mediaPlayback</code>）、振动与唤醒锁：</strong>用于在你开启自动提醒后维持稳定监测并播放闹钟级持续铃声与振动。</li>
+          <li><strong>开机广播（<code>RECEIVE_BOOT_COMPLETED</code>）：</strong>用于在手机重启解锁后尝试恢复你已开启的提醒监测。</li>
+          <li><strong>网络与 Google Play 结算：</strong>仅用于 Google Play Billing 拉取本地化价格、完成可选的一次性买断内购以及核验/恢复购买。</li>
+        </ul>
+        <div class="note">
+          <strong>我们绝不申请的权限：</strong>本 Google Play 版本<strong>不申请</strong>短信权限（<code>RECEIVE_SMS</code> / <code>READ_SMS</code>）、通讯录、位置、相机、麦克风、通话记录、无障碍服务或 <code>QUERY_ALL_PACKAGES</code>。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>四、应用内购买与 Google Play Billing</h2>
+        <p>本应用免费支持监听 1 个应用。解锁不限数量的多来源同时监听为可选的一次性非消耗买断商品，完全由 <strong>Google Play Billing</strong> 处理，无订阅、不自动续费。</p>
+        <p>交易与支付信息由 Google Play 依据 <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener">Google 隐私权政策</a> 安全处理，开发者无法查看你的银行卡或支付账号。解锁后本机仅在私有目录缓存已买断标记及购买令牌的单向 SHA-256 摘要，以保证无网络环境下也可离线使用。</p>
+      </article>
+
+      <article class="card">
+        <h2>五、数据保留、备份与删除</h2>
+        <ul>
+          <li>处理记录自动保留最新 1000 条，诊断事件最多保留 200 条，超限自动清理。</li>
+          <li>应用已禁用系统云备份及跨设备数据迁移（<code>allowBackup="false"</code>）。</li>
+          <li>你可随时关闭自动提醒或撤销通知使用权；清除应用数据或卸载应用将彻底删除本机所有配置与记录。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>六、儿童隐私与联系我们</h2>
+        <p>本应用为通用效率工具，不会主动收集未成年人的个人敏感信息。</p>
+        <p>如对本隐私政策有任何疑问，请通过开发者支持邮箱联系：<a href="mailto:lixinqi0421@gmail.com"><strong>lixinqi0421@gmail.com</strong></a>。</p>
+      </article>
+    </section>
+
+    <footer>
+      <span id="footer-text">© 2026 Important Message Alarm · All message matching stays on your device.</span>
+    </footer>
+  </main>
+
+  <script>
+    const btnEn = document.getElementById('btn-en');
+    const btnZh = document.getElementById('btn-zh');
+    const contentEn = document.getElementById('content-en');
+    const contentZh = document.getElementById('content-zh');
+    const titleEl = document.getElementById('page-title');
+    const subEl = document.getElementById('page-subtitle');
+    const footerEl = document.getElementById('footer-text');
+
+    function setLang(lang) {
+      const zh = lang === 'zh';
+      document.documentElement.lang = zh ? 'zh-CN' : 'en';
+      contentEn.hidden = zh;
+      contentZh.hidden = !zh;
+      btnEn.classList.toggle('active', !zh);
+      btnZh.classList.toggle('active', zh);
+      titleEl.textContent = zh ? '要紧提醒' : 'Important Message Alarm';
+      subEl.textContent = zh
+        ? '隐私政策 · Google Play 版 · 更新日期：2026 年 12 月 26 日'
+        : 'Privacy Policy · Google Play Edition · Last updated: December 26, 2026';
+      footerEl.textContent = zh
+        ? '© 2026 要紧提醒 · 所有消息匹配均在您的手机本地完成。'
+        : '© 2026 Important Message Alarm · All message matching stays on your device.';
+    }
+
+    btnEn.addEventListener('click', () => setLang('en'));
+    btnZh.addEventListener('click', () => setLang('zh'));
+    if ((navigator.language || '').toLowerCase().startsWith('zh')) {
+      setLang('zh');
+    }
+  </script>
+</body>
+</html>
