@@ -177,21 +177,22 @@
       <article class="card">
         <h2>2. Data Processed On-Device (Never Uploaded)</h2>
         <ul>
-          <li><strong>Selected App Notifications:</strong> When you grant Android Notification Access and enable Auto Alarm, the app inspects incoming notifications strictly from apps you explicitly selected to match against your include/exclude keywords. Unselected apps are ignored.</li>
-          <li><strong>Cryptographic Deduplication Hashes:</strong> To avoid ringing twice for the same notification update, the app computes one-way SHA-256 digests locally. Raw message bodies are never written to disk or history logs.</li>
-          <li><strong>Local Configuration &amp; Activity Log:</strong> Selected app package names, keyword rules, and up to 1,000 recent event records (app label, timestamp, and outcome status without message text) plus up to 200 diagnostic events are stored in private app storage on your phone.</li>
-          <li><strong>Installed Launcher Apps List:</strong> Queried solely when you open the Alert Sources screen so you can pick apps to monitor. The app list never leaves your device.</li>
+          <li><strong>Selected App Notifications:</strong> When you grant Android Notification Access and turn on Auto Alarm, the app inspects incoming notifications strictly from installed apps with a launcher icon that you explicitly selected to match against your include/exclude keywords. When Auto Alarm is on, notifications from unselected apps only leave an "ignored" record without the app name or message content.</li>
+          <li><strong>When Auto Alarm Is Off:</strong> When Auto Alarm is off, Android may still deliver notification events to the app. The app discards them without reading titles or text and without saving a record.</li>
+          <li><strong>Cryptographic Deduplication Hashes:</strong> To avoid ringing twice for the same notification update while Auto Alarm is on, the app computes one-way SHA-256 digests locally. Raw message bodies are never written to disk or history logs.</li>
+          <li><strong>Local Configuration &amp; Activity Log:</strong> Selected app package names, keyword rules, and up to 1,000 recent event records (without message text; unselected apps while Auto Alarm is on only leave an "ignored" record without the app name or content) plus up to 200 diagnostic events are stored in private app storage on your phone.</li>
+          <li><strong>Installed Launcher Apps List:</strong> Queried solely when you open the Alert Sources screen so you can pick from installed apps that have a launcher icon. The app list never leaves your device.</li>
         </ul>
       </article>
 
       <article class="card">
         <h2>3. Permissions &amp; Why They Are Needed</h2>
         <ul>
-          <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Required to read incoming notifications from apps you select.</li>
+          <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Required to read incoming notifications from apps you select while Auto Alarm is on.</li>
           <li><strong>Post Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Required to show the silent monitoring status notification and a quick button to stop an active alarm.</li>
-          <li><strong>Foreground Service (<code>specialUse</code> &amp; <code>mediaPlayback</code>), Vibration &amp; Wake Lock:</strong> Required to help keep user-enabled monitoring active and play continuous alarm audio with vibration.</li>
-          <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used to restore user-enabled monitoring after a device reboot.</li>
-          <li><strong>Internet &amp; Google Play Billing:</strong> Used solely by Google Play Billing to load localized pricing, process the optional one-time Pro upgrade, and verify/restore your purchase.</li>
+          <li><strong>Foreground Service (<code>specialUse</code> &amp; <code>mediaPlayback</code>), Vibration &amp; Wake Lock:</strong> Required to help keep user-enabled monitoring active and play continuous alarm audio with vibration. Under normal conditions, an active alarm rings until you stop it, though incoming calls, other audio, or system restrictions may interrupt playback.</li>
+          <li><strong>Boot Completed &amp; App Update Restore (<code>RECEIVE_BOOT_COMPLETED</code> / <code>MY_PACKAGE_REPLACED</code>):</strong> First-time monitoring is turned on manually by you; after a device reboot or app update, the app automatically restores monitoring according to your previous setting.</li>
+          <li><strong>Internet &amp; Google Play Billing:</strong> Used solely by Google Play Billing to load localized pricing, query your purchase status on app launch and when returning to the foreground, process the optional one-time Pro upgrade, and verify/restore your purchase.</li>
         </ul>
         <div class="note">
           <strong>Permissions we do NOT request:</strong> This Google Play edition does <em>not</em> request SMS permissions (<code>RECEIVE_SMS</code> / <code>READ_SMS</code>), Contacts, Location, Camera, Microphone, Call Logs, Accessibility Services, or <code>QUERY_ALL_PACKAGES</code>.
@@ -200,8 +201,8 @@
 
       <article class="card">
         <h2>4. In-App Purchases &amp; Google Play Billing</h2>
-        <p>Monitoring 1 app is free. Unlocking unlimited simultaneous app sources is an optional one-time, non-consumable purchase via <strong>Google Play Billing</strong>, with no subscription or automatic renewals.</p>
-        <p>Payment and purchase history data are processed securely by Google Play under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. The app caches a local entitlement flag and a one-way SHA-256 hash of the purchase token in private storage so unlocked features continue working offline. We do not receive your credit card or payment account details.</p>
+        <p>Monitoring 1 chosen installed app (with a launcher icon) is free. Unlocking multiple simultaneous app sources is an optional one-time, non-consumable purchase via <strong>Google Play Billing</strong>, with no subscription or automatic renewals.</p>
+        <p>Payment and purchase history data are processed securely by Google Play under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. On app launch and when returning to the foreground, the app queries Google Play Billing for current purchase status. The app caches a local entitlement flag bound to the product ID and a one-way SHA-256 hash of the purchase token in private storage so unlocked features continue working offline. We do not receive your credit card or payment account details.</p>
       </article>
 
       <article class="card">
@@ -238,21 +239,22 @@
       <article class="card">
         <h2>二、本机处理的数据（绝不上传）</h2>
         <ul>
-          <li><strong>所选应用的新通知：</strong>仅在你主动授予“通知使用权”并开启自动提醒后，应用才会读取你勾选 App 的新通知进行包含/排除关键词匹配；未勾选的应用通知会被直接忽略。</li>
-          <li><strong>单向去重摘要：</strong>为避免同一通知更新重复响铃，应用仅在本地计算 SHA-256 单向摘要，不会把完整消息正文写入数据库或历史记录。</li>
-          <li><strong>本地配置与运行记录：</strong>已选应用、关键词规则、最近最多 1000 条不含正文的处理记录（仅含来源名、时间与处理状态）及最多 200 条脱敏诊断事件保存在应用私有目录中。</li>
-          <li><strong>已安装应用列表：</strong>仅在打开“提醒来源”页面时查询带桌面入口的已安装应用供你选择，列表数据不会离开本机。</li>
+          <li><strong>所选应用的新通知：</strong>仅在你主动授予“通知使用权”并开启自动提醒后，应用才会读取你主动勾选的有桌面图标已安装应用的新通知，进行包含/排除关键词匹配；自动提醒开启时，未选择的应用只留下一条不含应用名和内容的“已忽略”记录。</li>
+          <li><strong>自动提醒关闭时：</strong>自动提醒关闭时，系统仍可能把通知事件交给应用；应用会直接丢弃，不读取标题和正文，也不留下记录。</li>
+          <li><strong>单向去重摘要：</strong>为避免自动提醒开启时同一通知更新重复响铃，应用仅在本地计算 SHA-256 单向摘要，不会把完整消息正文写入数据库或历史记录。</li>
+          <li><strong>本地配置与运行记录：</strong>已选应用、关键词规则、最近最多 1000 条不含正文的处理记录（其中自动提醒开启时未选择的应用仅留下一条不含应用名和内容的“已忽略”记录）及最多 200 条脱敏诊断事件保存在应用私有目录中。</li>
+          <li><strong>已安装应用列表：</strong>仅在打开“提醒来源”页面时查询有桌面图标的已安装应用供你选择，列表数据不会离开本机。</li>
         </ul>
       </article>
 
       <article class="card">
         <h2>三、权限与用途说明</h2>
         <ul>
-          <li><strong>通知使用权（<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>）：</strong>用于识别你勾选应用的新通知。</li>
+          <li><strong>通知使用权（<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>）：</strong>用于在自动提醒开启时识别你勾选应用的新通知。</li>
           <li><strong>发送通知（<code>POST_NOTIFICATIONS</code>）：</strong>用于显示无声的运行状态通知和快捷“停止本次提醒”按钮。</li>
-          <li><strong>前台服务（<code>specialUse</code> 与 <code>mediaPlayback</code>）、振动与唤醒锁：</strong>用于在你开启自动提醒后帮助维持监测运行并播放闹钟级持续铃声与振动。</li>
-          <li><strong>开机广播（<code>RECEIVE_BOOT_COMPLETED</code>）：</strong>用于在手机重启解锁后尝试恢复你已开启的提醒监测。</li>
-          <li><strong>网络与 Google Play 结算：</strong>仅用于 Google Play Billing 拉取本地化价格、完成可选的一次性买断内购以及核验/恢复购买。</li>
+          <li><strong>前台服务（<code>specialUse</code> 与 <code>mediaPlayback</code>）、振动与唤醒锁：</strong>用于在你开启自动提醒后帮助维持监测运行并播放闹钟级持续铃声与振动。正常情况下持续响铃，直到你停止；来电、其他音频或系统限制可能中断。</li>
+          <li><strong>开机与应用升级恢复（<code>RECEIVE_BOOT_COMPLETED</code> / <code>MY_PACKAGE_REPLACED</code>）：</strong>首次监测由用户手动开启，之后设备重启或应用升级会按原设置自动恢复监测。</li>
+          <li><strong>网络与 Google Play 结算：</strong>仅用于 Google Play Billing 拉取本地化价格、在应用启动和回到前台时查询购买记录、完成可选的一次性买断内购以及核验/恢复购买。</li>
         </ul>
         <div class="note">
           <strong>我们绝不申请的权限：</strong>本 Google Play 版本<strong>不申请</strong>短信权限（<code>RECEIVE_SMS</code> / <code>READ_SMS</code>）、通讯录、位置、相机、麦克风、通话记录、无障碍服务或 <code>QUERY_ALL_PACKAGES</code>。
@@ -261,8 +263,8 @@
 
       <article class="card">
         <h2>四、应用内购买与 Google Play Billing</h2>
-        <p>本应用免费支持监听 1 个应用。解锁不限数量的多来源同时监听为可选的非消耗型商品，通过 <strong>Google Play Billing</strong> 一次买断，无订阅、不自动续费。</p>
-        <p>交易与支付信息由 Google Play 依据 <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener">Google 隐私权政策</a> 安全处理，开发者无法查看你的银行卡或支付账号。解锁后本机仅在私有目录缓存已买断标记及购买令牌的单向 SHA-256 摘要，以保证无网络环境下也可离线使用。</p>
+        <p>本应用免费支持监听 1 个有桌面图标的已安装应用。解锁多个来源同时监听为可选的非消耗型商品，通过 <strong>Google Play Billing</strong> 一次买断，无订阅、不自动续费。</p>
+        <p>交易与支付信息由 Google Play 依据 <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener">Google 隐私权政策</a> 安全处理，开发者无法查看你的银行卡或支付账号。应用在启动和回到前台时会向 Google Play Billing 查询当前购买状态；解锁后本机仅在私有目录缓存与商品编号绑定的已买断标记及购买令牌的单向 SHA-256 摘要，以保证无网络环境下也可离线使用。</p>
       </article>
 
       <article class="card">
