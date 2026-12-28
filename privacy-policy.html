@@ -150,7 +150,7 @@
         </div>
         <div>
           <h1 id="page-title">Important Message Alarm</h1>
-          <p id="page-subtitle">Privacy Policy · Google Play Edition · Last updated: December 27, 2026</p>
+          <p id="page-subtitle">Privacy Policy · Google Play Edition · Last updated: December 29, 2026</p>
         </div>
       </div>
       <div class="lang-switch" role="group" aria-label="Language">
@@ -164,7 +164,7 @@
       <div class="pill-row">
         <span class="pill">100% On-Device Matching</span>
         <span class="pill">Zero Message Uploads</span>
-        <span class="pill">No Ads or Analytics SDKs</span>
+        <span class="pill">No Ads or Ad Tracking</span>
         <span class="pill">No SMS Permission</span>
       </div>
 
@@ -192,7 +192,7 @@
           <li><strong>Post Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Required to show the silent monitoring status notification and a quick button to stop an active alarm.</li>
           <li><strong>Foreground Service (<code>specialUse</code> &amp; <code>mediaPlayback</code>), Vibration &amp; Wake Lock:</strong> Required to help keep user-enabled monitoring active and play continuous alarm audio with vibration. Under normal conditions, an active alarm rings until you stop it, though incoming calls, other audio, or system restrictions may interrupt playback.</li>
           <li><strong>Boot Completed &amp; App Update Restore (<code>RECEIVE_BOOT_COMPLETED</code> / <code>MY_PACKAGE_REPLACED</code>):</strong> First-time monitoring is turned on manually by you; after a device reboot or app update, the app automatically restores monitoring according to your previous setting.</li>
-          <li><strong>Internet &amp; Google Play Billing:</strong> Used solely by Google Play Billing to load localized pricing, query your purchase status on app launch and when returning to the foreground, process the optional one-time Pro upgrade, and verify/restore your purchase.</li>
+          <li><strong>Google Play Billing</strong> — Google Play Billing connects when the app starts or returns to the foreground to check purchases. It also retrieves prices, processes the optional one-time upgrade and restores access. When a purchase needs confirmation, the app sends the purchase token to Google Play and may retry in the background.</li>
         </ul>
         <div class="note">
           <strong>Permissions we do NOT request:</strong> This Google Play edition does <em>not</em> request SMS permissions (<code>RECEIVE_SMS</code> / <code>READ_SMS</code>), Contacts, Location, Camera, Microphone, Call Logs, Accessibility Services, or <code>QUERY_ALL_PACKAGES</code>.
@@ -203,6 +203,7 @@
         <h2>4. In-App Purchases &amp; Google Play Billing</h2>
         <p>Monitoring 1 chosen installed app (with a launcher icon) is free. Unlocking multiple simultaneous app sources is an optional one-time, non-consumable purchase via <strong>Google Play Billing</strong>, with no subscription or automatic renewals.</p>
         <p>Payment and purchase history data are processed securely by Google Play under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. On app launch and when returning to the foreground, the app queries Google Play Billing for current purchase status. The app caches a local entitlement flag bound to the product ID and a one-way SHA-256 hash of the purchase token in private storage so unlocked features continue working offline. We do not receive your credit card or payment account details.</p>
+        <p>The Google Play Billing library may send technical diagnostics to Google even if you do not buy anything. These may include billing connection and request results, error codes, a temporary billing session identifier, app and Android versions, device model, language settings and network type. Google uses this information to diagnose errors and improve billing reliability. The app does not pass notification titles, message text, keywords, selected apps or the local alert log to the billing library. Google handles its records under its privacy policy. Clearing app storage removes local data only.</p>
       </article>
 
       <article class="card">
@@ -226,7 +227,7 @@
       <div class="pill-row">
         <span class="pill">100% 本机匹配</span>
         <span class="pill">消息正文零上传</span>
-        <span class="pill">无广告 / 无统计 SDK</span>
+        <span class="pill">无广告 / 无广告跟踪</span>
         <span class="pill">不申请短信权限</span>
       </div>
 
@@ -254,7 +255,7 @@
           <li><strong>发送通知（<code>POST_NOTIFICATIONS</code>）：</strong>用于显示无声的运行状态通知和快捷“停止本次提醒”按钮。</li>
           <li><strong>前台服务（<code>specialUse</code> 与 <code>mediaPlayback</code>）、振动与唤醒锁：</strong>用于在你开启自动提醒后帮助维持监测运行并播放闹钟级持续铃声与振动。正常情况下持续响铃，直到你停止；来电、其他音频或系统限制可能中断。</li>
           <li><strong>开机与应用升级恢复（<code>RECEIVE_BOOT_COMPLETED</code> / <code>MY_PACKAGE_REPLACED</code>）：</strong>首次监测由用户手动开启，之后设备重启或应用升级会按原设置自动恢复监测。</li>
-          <li><strong>网络与 Google Play 结算：</strong>仅用于 Google Play Billing 拉取本地化价格、在应用启动和回到前台时查询购买记录、完成可选的一次性买断内购以及核验/恢复购买。</li>
+          <li><strong>网络与 Google Play 结算</strong>　应用在启动和回到前台时会连接 Google Play 结算服务查询购买状态，也会通过该服务获取价格、办理可选的一次性买断和恢复购买。需要确认订单时，应用会向 Google Play 提交购买令牌，失败后可能在后台重试。</li>
         </ul>
         <div class="note">
           <strong>我们绝不申请的权限：</strong>本 Google Play 版本<strong>不申请</strong>短信权限（<code>RECEIVE_SMS</code> / <code>READ_SMS</code>）、通讯录、位置、相机、麦克风、通话记录、无障碍服务或 <code>QUERY_ALL_PACKAGES</code>。
@@ -265,6 +266,7 @@
         <h2>四、应用内购买与 Google Play Billing</h2>
         <p>本应用免费支持监听 1 个有桌面图标的已安装应用。解锁多个来源同时监听为可选的非消耗型商品，通过 <strong>Google Play Billing</strong> 一次买断，无订阅、不自动续费。</p>
         <p>交易与支付信息由 Google Play 依据 <a href="https://policies.google.com/privacy?hl=zh-CN" target="_blank" rel="noopener">Google 隐私权政策</a> 安全处理，开发者无法查看你的银行卡或支付账号。应用在启动和回到前台时会向 Google Play Billing 查询当前购买状态；解锁后本机仅在私有目录缓存与商品编号绑定的已买断标记及购买令牌的单向 SHA-256 摘要，以保证无网络环境下也可离线使用。</p>
+        <p>即使你没有付款，Google Play 结算库也可能向 Google 发送技术诊断信息，包括结算连接和请求结果、错误代码、临时结算会话标识、应用和 Android 版本、设备型号、语言设置和网络类型。Google 可用这些信息排查故障并改善结算可靠性。应用不会把通知标题、消息正文、关键词、已选应用列表或本地提醒记录传给结算库。Google 根据其隐私政策管理相关记录，清除应用数据只会删除本机数据。</p>
       </article>
 
       <article class="card">
@@ -306,8 +308,8 @@
       btnZh.classList.toggle('active', zh);
       titleEl.textContent = zh ? '要紧提醒' : 'Important Message Alarm';
       subEl.textContent = zh
-        ? '隐私政策 · Google Play 版 · 更新日期：2026 年 12 月 27 日'
-        : 'Privacy Policy · Google Play Edition · Last updated: December 27, 2026';
+        ? '隐私政策 · Google Play 版 · 更新日期：2026 年 12 月 29 日'
+        : 'Privacy Policy · Google Play Edition · Last updated: December 29, 2026';
       footerEl.textContent = zh
         ? '© 2026 要紧提醒 · 所有消息匹配均在您的手机本地完成。'
         : '© 2026 Important Message Alarm · All message matching stays on your device.';
